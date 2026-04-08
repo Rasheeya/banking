@@ -1,0 +1,343 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Us - Stackly Finance</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Urbanist:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .about-hero {
+      padding: 180px 0 100px;
+      text-align: center;
+      background: url('asset/hero.webp') no-repeat center center / cover;
+      position: relative;
+      z-index: 1;
+    }
+    .about-hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(rgba(6,9,26,0.85), rgba(6,10,24,0.75));
+      z-index: -1;
+    }
+    .about-section {
+      padding: 120px 0;
+      background: white;
+      color: var(--text-dark);
+    }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 100px;
+      align-items: center;
+    }
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 30px;
+      margin-top: 60px;
+    }
+    .stat-item {
+      text-align: center;
+    }
+    .stat-number {
+      font-size: 48px;
+      font-weight: 800;
+      color: var(--primary);
+    }
+    .stat-label {
+      color: var(--text-muted);
+      font-weight: 600;
+      font-size: 14px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 40px;
+      margin-top: 60px;
+    }
+    .team-card {
+      border-radius: 24px;
+      overflow: hidden;
+      background: var(--grey);
+      transition: all 0.3s ease;
+    }
+    .team-card:hover {
+      transform: translateY(-10px);
+      box-shadow: var(--shadow);
+    }
+    .team-img {
+      width: 100%;
+      height: 350px;
+      object-fit: cover;
+    }
+    .team-info {
+      padding: 30px;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header id="header">
+    <div class="container">
+      <nav>
+        <div class="logo">
+          <a href="index.html"><img src="./asset/logo (5).webp" alt="Stackly"></a>
+        </div>
+
+
+
+        <ul class="nav-links">
+          <li class="nav-item"><a href="index.html">Home</a></li>
+          <li class="nav-item active"><a href="about.html">About</a></li>
+          <li class="nav-item"><a href="services.html">Services</a></li>
+          <li class="nav-item"><a href="loan.html">Loans</a></li>
+          <li class="nav-item"><a href="careers.html">Careers</a></li>
+          <li class="nav-item"><a href="blog.html">Blog</a></li>
+          <li class="nav-item"><a href="contact.html">Contact</a></li>
+          <li class="nav-item mobile-only"><a href="log In.html" class="btn-login">Log In</a></li>
+        </ul>
+
+        <div class="nav-actions">
+          <a href="log In.html" class="btn-login">Log In <i class="fa-solid fa-chevron-right" style="font-size: 12px;"></i></a>
+        </div>
+
+        <button class="mobile-toggle">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <section class="about-hero reveal">
+    <div class="container">
+      <div class="badge reveal"><div class="badge-dot"></div> Who We Are</div>
+      <h1 style="font-size: 60px; transition-delay: 0.1s;" class="text-contrast reveal reveal-up">Our Journey Towards <span class="highlight">Excellence</span></h1>
+      <p style="max-width: 600px; margin: 20px auto; color: var(--text-light); opacity: 0.9; transition-delay: 0.2s;" class="text-contrast reveal reveal-up">Empowering businesses with strategic financial insights for over a decade. We are Stackly on your success.</p>
+    </div>
+  </section>
+
+  <section class="about-section light-section reveal">
+    <div class="container">
+      <div class="about-grid stagger-items">
+        <div class="about-content reveal-left">
+          <div class="section-tag">Since 2012</div>
+          <h2>Building Trust Through Transparency and Innovation.</h2>
+          <p style="margin: 30px 0; color: #555;">Founded by a group of passionate financial experts,Stackly  has grown into a leading consulting firm, serving international clients across multiple sectors. Our approach combines traditional values with modern financial technology.</p>
+          <div class="stat-grid stagger-items">
+            <div class="stat-item hover-lift">
+              <div class="stat-number">12+</div>
+              <div class="stat-label">Years Exp</div>
+            </div>
+            <div class="stat-item hover-lift">
+              <div class="stat-number">500+</div>
+              <div class="stat-label">Clients</div>
+            </div>
+            <div class="stat-item hover-lift">
+              <div class="stat-number">98%</div>
+              <div class="stat-label">Success Rate</div>
+            </div>
+          </div>
+        </div>
+        <div class="about-img reveal-right">
+          <img src="./asset/team.webp" alt="Team Meeting" style="width: 100%; border-radius: 40px; box-shadow: var(--shadow); object-fit: cover;">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Core Values Section -->
+  <section class="light-section" style="padding: 100px 0; border-top: 1px solid #eee;">
+    <div class="container">
+      <div style="text-align: center; margin-bottom: 80px;">
+        <div class="section-tag" style="justify-content: center;">Our Foundation</div>
+        <h2>Our Core <span class="highlight">Values</span></h2>
+      </div>
+      <div class="stagger-items" style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 30px;">
+        <div style="text-align: center; padding: 40px; background: white; border-radius: 24px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); transition: all 0.3s ease;" class="value-card hover-lift">
+          <i class="fa-solid fa-handshake" style="font-size: 36px; color: var(--primary); margin-bottom: 20px;"></i>
+          <h4 style="color: var(--text-dark); margin-bottom: 15px;">Commitment</h4>
+          <p style="font-size: 14px; color: #666;">We are dedicated to the long-term success of our clients and partners.</p>
+        </div>
+        <div style="text-align: center; padding: 40px; background: white; border-radius: 24px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); transition: all 0.3s ease;" class="value-card hover-lift">
+          <i class="fa-solid fa-lightbulb" style="font-size: 36px; color: var(--primary); margin-bottom: 20px;"></i>
+          <h4 style="color: var(--text-dark); margin-bottom: 15px;">Innovation</h4>
+          <p style="font-size: 14px; color: #666;">Constantly evolving our strategies with the latest financial technology.</p>
+        </div>
+        <div style="text-align: center; padding: 40px; background: white; border-radius: 24px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); transition: all 0.3s ease;" class="value-card hover-lift">
+          <i class="fa-solid fa-shield-halved" style="font-size: 36px; color: var(--primary); margin-bottom: 20px;"></i>
+          <h4 style="color: var(--text-dark); margin-bottom: 15px;">Integrity</h4>
+          <p style="font-size: 14px; color: #666;">Maintaining the highest ethical standards in every financial transaction.</p>
+        </div>
+        <div style="text-align: center; padding: 40px; background: white; border-radius: 24px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); transition: all 0.3s ease;" class="value-card hover-lift">
+          <i class="fa-solid fa-users" style="font-size: 36px; color: var(--primary); margin-bottom: 20px;"></i>
+          <h4 style="color: var(--text-dark); margin-bottom: 15px;">Responsibility</h4>
+          <p style="font-size: 14px; color: #666;">Taking ownership of our results and local community impact.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="dark-section" style="padding: 120px 0;">
+    <div class="container">
+      <div style="text-align: center; margin-bottom: 80px;">
+        <div class="badge"><div class="badge-dot"></div> Experts Only</div>
+        <h2>Meet Our <span class="highlight">Advisory</span> Team</h2>
+      </div>
+      <div class="team-grid">
+        <div class="team-card" style="background: var(--dark-surface);">
+          <img src="./asset/ceo.webp" alt="CEO" class="team-img" style="object-fit: cover;">
+          <div class="team-info">
+            <h4 style="font-size: 20px; margin-bottom: 5px;">Marcus Sterling</h4>
+            <p style="color: var(--primary); font-weight: 700; font-size: 14px; text-transform: uppercase;">Founder & CEO</p>
+          </div>
+        </div>
+        <div class="team-card" style="background: var(--dark-surface);">
+          <img src="./asset/cfo.webp" alt="CFO" class="team-img" style="object-fit: cover;">
+          <div class="team-info">
+            <h4 style="font-size: 20px; margin-bottom: 5px;">Elena Vance</h4>
+            <p style="color: var(--primary); font-weight: 700; font-size: 14px; text-transform: uppercase;">Lead consultant</p>
+          </div>
+        </div>
+        <div class="team-card" style="background: var(--dark-surface);">
+          <img src="./asset/partner.webp" alt="Partner" class="team-img" style="object-fit: cover;">
+          <div class="team-info">
+            <h4 style="font-size: 20px; margin-bottom: 5px;">David Chen</h4>
+            <p style="color: var(--primary); font-weight: 700; font-size: 14px; text-transform: uppercase;">Senior Partner</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Vision & Mission Section -->
+  <section class="light-section" style="padding: 120px 0;">
+    <div class="container">
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center;">
+        <div>
+          <div class="section-tag">Our Future</div>
+          <h2 style="margin-bottom: 30px;">Strategic <span class="highlight">Vision</span> & Global Mission</h2>
+          <p style="color: #666; font-size: 18px; line-height: 1.8; margin-bottom: 40px;">
+            Our vision is to become the world's most trusted partner in financial transformation, empowering every business to reach its full potential through data-driven insights and human expertise.
+          </p>
+          <div style="display: flex; gap: 20px; align-items: flex-start;">
+            <div style="width: 50px; height: 50px; background: var(--primary); border-radius: 12px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+              <i class="fa-solid fa-bullseye" style="color: var(--dark);"></i>
+            </div>
+            <div>
+              <h4>Our Mission</h4>
+              <p style="color: #888; font-size: 14px; margin-top: 10px;">To provide transparent, innovative, and accessible financial consulting that creates lasting value for our stakeholders and clients worldwide.</p>
+            </div>
+          </div>
+        </div>
+        <div style="position: relative;">
+          <img src="./asset/culture.webp" alt="Office Culture" style="width: 100%; border-radius: 30px; box-shadow: var(--shadow);">
+          <div style="position: absolute; bottom: -30px; left: -30px; background: var(--primary); padding: 30px; border-radius: 20px; color: var(--dark); box-shadow: var(--shadow);">
+            <h3 style="font-size: 32px; font-weight: 900;">20+</h3>
+            <p style="font-weight: 700; font-size: 14px;">Countries Served</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why Choose Us? Section -->
+  <section style="padding: 100px 0; background: var(--soft-bg);">
+    <div class="container">
+      <div style="text-align: center; margin-bottom: 60px;">
+        <div class="section-tag" style="justify-content: center;">Why Stackly?</div>
+        <h2 style="color: black">The <span class="highlight">Stackly</span> Advantage</h2>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px;">
+        <div style="display: flex; gap: 20px;">
+          <i class="fa-solid fa-award" style="font-size: 30px; color: var(--primary);"></i>
+          <div>
+            <h4 style="color: black;">Award Winning</h4>
+            <p style="font-size: 14px; color: #666; margin-top: 10px;">Recognized as the top financial consulting firm in 2024 and 2025.</p>
+          </div>
+        </div>
+        <div style="display: flex; gap: 20px;">
+          <i class="fa-solid fa-clock-rotate-left" style="font-size: 30px; color: var(--primary);"></i>
+          <div>
+            <h4 style="color: black;">24/7 Support</h4>
+            <p style="font-size: 14px; color: #666; margin-top: 10px;">Our experts are available around the clock to support your needs.</p>
+          </div>
+        </div>
+        <div style="display: flex; gap: 20px;">
+          <i class="fa-solid fa-magnifying-glass-chart" style="font-size: 30px; color: var(--primary);"></i>
+          <div>
+            <h4 style="color: black;">Deep Analysis</h4>
+            <p style="font-size: 14px; color: #666; margin-top: 10px;">We dive deep into your records to find every opportunity for growth.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid cyber-footer">
+        <div class="footer-logo-desc">
+          <div class="logo">
+            <a href="index.html"><img src="./asset/logo (5).webp" alt="Stackly"></a>
+          </div>
+          <p>Global leader in digital infrastructure protection and cyber resilience services. Trusted by 250+ Fortune 500 companies.</p>
+          <div class="social-links">
+            <a href="404.html"><i class="fa-brands fa-twitter"></i></a>
+            <a href="404.html"><i class="fa-brands fa-linkedin-in"></i></a>
+            <a href="404.html"><i class="fa-brands fa-github"></i></a>
+            <a href="404.html"><i class="fa-brands fa-instagram"></i></a>
+          </div>
+        </div>
+
+        <div class="footer-links">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="loan.html">Loans</a></li>
+
+          </ul>
+        </div>
+
+        <div class="footer-links">
+          <h4>Legal</h4>
+          <ul>
+            <li><a href="careers.html">Careers</a></li>
+            <li><a href="blog.html">Blog</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </div>
+
+        <div class="footer-newsletter">
+          <h4>Newsletter</h4>
+          <p>Get latest security news directly in your inbox.</p>
+          <form class="newsletter-form">
+            <input type="email" placeholder="Email Address" required>
+            <button type="submit" class="btn-join">Join</button>
+          </form>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 Stackly Technologies Inc. All rights reserved.</p>
+        <div class="footer-bottom-links">
+          <a href="404.html">Privacy Policy</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+  
+  <script src="main.js"></script>
+</body>
+</html>
+

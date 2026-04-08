@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>404 - Page Not Found | Stackly Finance</title>
+
+  <meta name="description"
+    content="The page you are looking for does not exist. Back to Stackly Finance home.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Urbanist:ital,wght@0,100..900;1,100..900&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  
+  <style>
+    .error-section {
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      padding-top: 80px;
+      background: linear-gradient(rgba(6,10,24,0.92), rgba(6,10,24,0.92)), url('asset/hero.webp') no-repeat center center / cover;
+    }
+
+    .error-bg-text {
+      position: absolute;
+      font-size: 40vw;
+      font-weight: 900;
+      color: rgba(160, 228, 148, 0.03);
+      z-index: 0;
+      user-select: none;
+      pointer-events: none;
+      line-height: 1;
+    }
+
+    .error-content {
+      position: relative;
+      z-index: 1;
+      max-width: 700px;
+      padding: 0 20px;
+    }
+
+    .error-404 {
+      font-size: 180px;
+      font-weight: 900;
+      line-height: 1;
+      margin-bottom: 20px;
+      background: linear-gradient(135deg, var(--primary) 0%, #64A0F0 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 0 30px rgba(160, 228, 148, 0.3));
+      animation: float 6s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-20px); }
+    }
+
+    .error-title {
+      font-size: 42px;
+      margin-bottom: 20px;
+      color: var(--text-light);
+    }
+
+    .error-description {
+      font-size: 18px;
+      color: var(--text-muted);
+      margin-bottom: 40px;
+      line-height: 1.8;
+    }
+
+    .error-actions {
+      display: flex;
+      gap: 20px;
+      justify-content: center;
+    }
+
+    .btn-outline {
+      padding: 18px 35px;
+      border: 1px solid var(--glass-border);
+      color: var(--text-light);
+      font-weight: 700;
+      border-radius: 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: 15px;
+      transition: all 0.3s ease;
+      background: var(--glass-bg);
+      backdrop-filter: var(--glass-blur);
+    }
+
+    .btn-outline:hover {
+      background: var(--glass-bg-hover);
+      border-color: var(--primary);
+      color: var(--primary);
+      transform: translateY(-5px);
+    }
+
+    /* Glow Effect */
+    .error-glow {
+      position: absolute;
+      width: 500px;
+      height: 500px;
+      background: radial-gradient(circle, rgba(160, 228, 148, 0.1) 0%, transparent 70%);
+      border-radius: 50%;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 0;
+      filter: blur(80px);
+    }
+
+    @media (max-width: 768px) {
+      .error-404 { font-size: 120px; }
+      .error-title { font-size: 32px; }
+      .error-actions { flex-direction: column; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Main Content -->
+  <main>
+    <section class="error-section">
+      <div class="error-bg-text">404</div>
+      <div class="error-glow"></div>
+      
+      <div class="error-content reveal">
+        <div class="badge reveal" style="display: inline-flex; margin-bottom: 30px;"><div class="badge-dot"></div> Error 404</div>
+        <h1 class="error-404">404</h1>
+        <h2 class="error-title reveal reveal-up">Oops! Page Not Found</h2>
+        <p class="error-description reveal reveal-up">
+          The page you are looking for might have been removed, had its name changed,
+          or is temporarily unavailable. Let's get you back to the right path.
+        </p>
+        <div class="error-actions stagger-items">
+          <a href="index.html" class="btn-primary btn-magnetic">Back to Home <i class="fa-solid fa-house"></i></a>
+          <a href="javascript:history.back()" class="btn-outline">Go Back<i class="fa-solid fa-headset"></i></a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script src="main.js"></script>
+</body>
+
+</html>

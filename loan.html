@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Loan Services - Stackly Finance</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Urbanist:ital,wght@0,100..900;1,100..900&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .loan-hero {
+      padding: 180px 0 100px;
+      text-align: center;
+      background: url('asset/hero.webp') no-repeat center center / cover;
+      position: relative;
+      z-index: 1;
+    }
+
+    .loan-hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(rgba(6, 9, 26, 0.9), rgba(6, 10, 24, 0.8));
+      z-index: -1;
+    }
+
+    .loan-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 30px;
+      padding: 80px 0;
+    }
+
+    .loan-card {
+      background: #f9f9f9;
+      border-radius: 24px;
+      padding: 40px;
+      border: 1px solid #eee;
+      transition: all 0.3s ease;
+      color: var(--text-dark);
+    }
+
+    .loan-card:hover {
+      transform: translateY(-10px);
+      box-shadow: var(--shadow);
+      border-color: var(--primary);
+    }
+
+    .loan-card i {
+      font-size: 40px;
+      color: var(--primary);
+      margin-bottom: 25px;
+    }
+
+    .loan-calculator {
+      background: rgb(23, 26, 44);
+      border-radius: 40px;
+      padding: 80px;
+      color: var(--text-dark);
+      position: relative;
+      overflow: hidden;
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.06);
+    }
+
+    .calc-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+    }
+
+    .calc-input-group {
+      margin-bottom: 30px;
+    }
+
+    .calc-input-group label {
+      display: block;
+      margin-bottom: 15px;
+      font-weight: 600;
+      color: #555;
+    }
+
+    .calc-input-group input {
+      width: 100%;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      padding: 20px;
+      border-radius: 12px;
+      color: var(--text-dark);
+      font-size: 20px;
+      outline: none;
+      font-family: inherit;
+      transition: all 0.3s ease;
+    }
+
+    .calc-input-group input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(160,228,148,0.2);
+    }
+
+    .calc-result {
+      background: #f8fafc;
+      padding: 40px;
+      border-radius: 24px;
+      text-align: center;
+      border: 1px solid #e2e8f0;
+    }
+
+    .calc-result h4 {
+      font-size: 18px;
+      color: #777;
+      margin-bottom: 10px;
+    }
+
+    .calc-result .amount {
+      font-size: 48px;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    @media (max-width: 768px) {
+      .loan-grid {
+        grid-template-columns: 1fr;
+        padding: 40px 0;
+      }
+
+      .loan-calculator {
+        padding: 40px 25px;
+        border-radius: 24px;
+      }
+
+      .calc-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+
+      .loan-hero h1 {
+        font-size: 40px !important;
+      }
+
+      .loan-hero p {
+        font-size: 16px !important;
+      }
+
+      [style*="grid-template-columns: repeat(2, 1fr)"] {
+        grid-template-columns: 1fr !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Header -->
+  <header id="header">
+    <div class="container">
+      <nav>
+        <div class="logo">
+          <a href="index.html"><img src="./asset/logo (5).webp" alt="Stackly"></a>
+        </div>
+
+        <ul class="nav-links">
+          <li class="nav-item"><a href="index.html">Home</a></li>
+          <li class="nav-item"><a href="about.html">About</a></li>
+          <li class="nav-item"><a href="services.html">Services</a></li>
+          <li class="nav-item active"><a href="loan.html">Loans</a></li>
+          <li class="nav-item"><a href="careers.html">Careers</a></li>
+          <li class="nav-item"><a href="blog.html">Blog</a></li>
+          <li class="nav-item"><a href="contact.html">Contact</a></li>
+          <li class="nav-item mobile-only"><a href="log In.html" class="btn-login">Log In</a></li>
+        </ul>
+
+        <div class="nav-actions">
+          <a href="log In.html" class="btn-login">Log In <i class="fa-solid fa-chevron-right"
+              style="font-size: 12px;"></i></a>
+        </div>
+
+        <button class="mobile-toggle">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="loan-hero reveal">
+    <div class="container">
+      <div class="badge reveal">
+        <div class="badge-dot"></div> Flexible Financing
+      </div>
+      <h1 style="font-size: 70px;" class="text-contrast reveal reveal-up">Financial
+        <span class="highlight">Freedom</span> Within Reach
+      </h1>
+      <p style="max-width: 600px; margin: 20px auto; color: var(--text-light); opacity: 0.9;"
+        class="text-contrast reveal reveal-up">Low interest rates, minimal
+        documentation, and instant approvals. We make lending simple and transparent.</p>
+    </div>
+  </section>
+
+  <!-- Loan Types -->
+  <section class="light-section" style="padding-bottom: 80px;">
+    <div class="container stagger-items">
+      <div class="loan-grid stagger-items">
+        <div class="loan-card hover-lift">
+          <i class="fa-solid fa-house-chimney"></i>
+          <h3>Home Loans</h3>
+          <p>Get closer to your dream home with our competitive mortgage rates and long-term repayment plans.</p>
+          <ul style="margin: 20px 0; color: #666; font-size: 14px;">
+            <li><i class="fa-solid fa-check" style="color: var(--primary); margin-right: 10px;"></i> Rate from 3.5% APR
+            </li>
+            <li><i class="fa-solid fa-check" style="color: var(--primary); margin-right: 10px;"></i> Up to 30 years term
+            </li>
+          </ul>
+          <a href="404.html" class="btn-primary btn-magnetic"
+            style="width: 100%; justify-content: center; background: var(--dark); color: white;">Apply Now</a>
+        </div>
+        <div class="loan-card hover-lift">
+          <i class="fa-solid fa-briefcase"></i>
+          <h3>Business Loans</h3>
+          <p>Scale your enterprise with flexible working capital and infrastructure loans tailored for growth.</p>
+          <ul style="margin: 20px 0; color: #666; font-size: 14px;">
+            <li><i class="fa-solid fa-check" style="color: var(--primary); margin-right: 10px;"></i> No collateral up to
+              $100k</li>
+            <li><i class="fa-solid fa-check" style="color: var(--primary); margin-right: 10px;"></i> 24-hour processing
+            </li>
+          </ul>
+          <a href="404.html" class="btn-primary btn-magnetic"
+            style="width: 100%; justify-content: center; background: var(--dark); color: white;">Apply Now</a>
+        </div>
+        <div class="loan-card hover-lift">
+          <i class="fa-solid fa-car"></i>
+          <h3>Auto Loans</h3>
+          <p>Drive away in your new car today with zero down payment options and quick digital verification.</p>
+          <ul style="margin: 20px 0; color: #666; font-size: 14px;">
+            <li><i class="fa-solid fa-check" style="color: var(--primary); margin-right: 10px;"></i> 100% On-road
+              funding</li>
+            <li><i class="fa-solid fa-check" style="color: var(--primary); margin-right: 10px;"></i> Fixed interest
+              rates</li>
+          </ul>
+          <a href="404.html" class="btn-primary btn-magnetic"
+            style="width: 100%; justify-content: center; background: var(--dark); color: white;">Apply Now</a>
+        </div>
+      </div>
+
+      <!-- Additional Loan Types -->
+      <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 30px; margin-bottom: 40px;">
+        <div
+          style="display: flex; gap: 20px; align-items: center; padding: 30px; background: #f9f9f9; border-radius: 20px;">
+          <i class="fa-solid fa-graduation-cap" style="font-size: 30px; color: var(--primary);"></i>
+          <div>
+            <h4>Education Loans</h4>
+            <p style="font-size: 14px; color: #666;">Empower your future with low-interest student loans.</p>
+          </div>
+        </div>
+        <div
+          style="display: flex; gap: 20px; align-items: center; padding: 30px; background: #f9f9f9; border-radius: 20px;">
+          <i class="fa-solid fa-coins" style="font-size: 30px; color: var(--primary);"></i>
+          <div>
+            <h4>Gold Loans</h4>
+            <p style="font-size: 14px; color: #666;">Get instant cash against your jewelry with minimal paperwork.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Loan FAQ -->
+  <section class="reveal"
+    style="padding: 100px 0; background: url('asset/faq-bg.webp') no-repeat center center / cover; position: relative;">
+    <div style="position: absolute; inset: 0; background: rgba(248,250,252,0.94); z-index: 0;"></div>
+    <div class="container" style="position: relative; z-index: 1;">
+      <div style="text-align: center; margin-bottom: 60px;">
+        <div class="section-tag" style="justify-content: center; color: var(--primary);">Questions?</div>
+        <h2 style="color: var(--text-dark);">Loan <span class="highlight">FAQ</span></h2>
+      </div>
+      <div style="max-width: 800px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px;">
+        <div
+          style="background: white; border: 1px solid #eee; border-radius: 12px; padding: 25px; box-shadow: 0 4px 15px rgba(0,0,0,0.05);">
+          <h4 style="margin-bottom: 10px; color: var(--text-dark);">What is the maximum loan amount I can apply for?
+          </h4>
+          <p style="color: #666;">The maximum amount depends on your income, credit score, and the type of loan. For
+            business loans, we offer up to $5M.</p>
+        </div>
+        <div
+          style="background: white; border: 1px solid #eee; border-radius: 12px; padding: 25px; box-shadow: 0 4px 15px rgba(0,0,0,0.05);">
+          <h4 style="margin-bottom: 10px; color: var(--text-dark);">How long does the approval process take?</h4>
+          <p style="color: #666;">We provide instant pre-approval for most personal and auto loans. Final disbursement
+            usually takes 24-48 hours.</p>
+        </div>
+        <div
+          style="background: white; border: 1px solid #eee; border-radius: 12px; padding: 25px; box-shadow: 0 4px 15px rgba(0,0,0,0.05);">
+          <h4 style="margin-bottom: 10px; color: var(--text-dark);">Can I prepay my loan without penalties?</h4>
+          <p style="color: #666;">Yes, Stackly Finance offers zero-penalty foreclosure after the first 6 months of the
+            loan tenure.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Calculator Section -->
+  <section style="background: #f1f5f9; padding: 100px 0;">
+    <div class="container">
+      <div class="loan-calculator">
+        <div class="calc-grid">
+          <div>
+            <h2 style="font-size: 40px; margin-bottom: 30px; color:white">Calculate Your <span
+                class="highlight">Monthly</span> Payment</h2>
+            <div class="calc-input-group">
+              <label>Amount ($)</label>
+              <input type="number" value="10000" id="loanAmount">
+            </div>
+            <div class="calc-input-group">
+              <label>Duration (Months)</label>
+              <input type="number" value="12" id="loanTerm">
+            </div>
+          </div>
+          <div>
+            <div class="calc-result">
+              <h4>Estimated Monthly EMI</h4>
+              <div class="amount">$ <span id="monthlyPayment">856.00</span></div>
+              <p style="margin-top: 20px; color: #888;">*Based on 5% annuity interest rate</p>
+            </div>
+            <a href="404.html"><button class="btn-primary"
+                style="width: 100%; margin-top: 30px; justify-content: center;">Start Application <i
+                  class="fa-solid fa-arrow-right"></i></button></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid cyber-footer">
+        <div class="footer-logo-desc">
+          <div class="logo">
+            <a href="index.html"><img src="./asset/logo (5).webp" alt="Stackly"></a>
+          </div>
+          <p>Global leader in digital infrastructure protection and cyber resilience services. Trusted by 250+ Fortune 500 companies.</p>
+          <div class="social-links">
+            <a href="404.html"><i class="fa-brands fa-twitter"></i></a>
+            <a href="404.html"><i class="fa-brands fa-linkedin-in"></i></a>
+            <a href="404.html"><i class="fa-brands fa-github"></i></a>
+            <a href="404.html"><i class="fa-brands fa-instagram"></i></a>
+          </div>
+        </div>
+
+        <div class="footer-links">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="loan.html">Loans</a></li>
+
+          </ul>
+        </div>
+
+        <div class="footer-links">
+          <h4>Legal</h4>
+          <ul>
+            <li><a href="careers.html">Careers</a></li>
+            <li><a href="blog.html">Blog</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </div>
+
+        <div class="footer-newsletter">
+          <h4>Newsletter</h4>
+          <p>Get latest security news directly in your inbox.</p>
+          <form class="newsletter-form">
+            <input type="email" placeholder="Email Address" required>
+            <button type="submit" class="btn-join">Join</button>
+          </form>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 Stackly Technologies Inc. All rights reserved.</p>
+        <div class="footer-bottom-links">
+          <a href="404.html">Privacy Policy</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+  
+  <script src="main.js"></script>
+  <script>
+    const amountInput = document.getElementById('loanAmount');
+    const termInput = document.getElementById('loanTerm');
+    const resultSpan = document.getElementById('monthlyPayment');
+
+    function calculateEMI() {
+      const p = parseFloat(amountInput.value);
+      const r = 0.05 / 12; // 5% yearly
+      const n = parseInt(termInput.value);
+
+      if (p && n) {
+        const emi = (p * r * Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1);
+        resultSpan.innerText = emi.toFixed(2);
+      }
+    }
+
+    amountInput.addEventListener('input', calculateEMI);
+    termInput.addEventListener('input', calculateEMI);
+  </script>
+</body>
+
+</html>

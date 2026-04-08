@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Careers -Stackly Finance</title>
+
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Urbanist:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .careers-hero {
+      padding: 180px 0 100px;
+      text-align: center;
+      background: url('asset/hero.webp') no-repeat center center / cover;
+      position: relative;
+      z-index: 1;
+    }
+    .careers-hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(rgba(6,9,26,0.85), rgba(6,10,24,0.75));
+      z-index: -1;
+    }
+
+
+    .culture-section {
+      padding: 120px 0;
+      background: white;
+      color: var(--text-dark);
+    }
+
+
+    .job-list {
+      padding: 100px 0;
+      background: var(--soft-bg);
+      color: var(--text-dark);
+    }
+
+
+    .job-card {
+      background: white;
+      border-radius: 20px;
+      padding: 40px;
+      margin-bottom: 30px;
+      border: 1px solid #eee;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: all 0.3s ease;
+    }
+    .job-card:hover {
+      border-color: var(--primary);
+      transform: scale(1.02);
+      box-shadow: var(--shadow);
+    }
+    .job-info h3 {
+      font-size: 24px;
+      margin-bottom: 10px;
+    }
+    .job-meta {
+      display: flex;
+      gap: 20px;
+      color: #888;
+      font-size: 14px;
+    }
+
+    @media (max-width: 768px) {
+      .job-card { flex-direction: column; align-items: flex-start; gap: 20px; padding: 25px; }
+      .job-meta { flex-direction: column; gap: 10px; }
+      .careers-hero h1 { font-size: 38px !important; }
+      .careers-hero p { font-size: 16px !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header id="header">
+    <div class="container">
+      <nav>
+        <div class="logo">
+          <a href="index.html"><img src="./asset/logo (5).webp" alt="Stackly"></a>
+        </div>
+
+
+
+        <ul class="nav-links">
+          <li class="nav-item"><a href="index.html">Home</a></li>
+          <li class="nav-item"><a href="about.html">About</a></li>
+          <li class="nav-item"><a href="services.html">Services</a></li>
+          <li class="nav-item"><a href="loan.html">Loans</a></li>
+          <li class="nav-item active"><a href="careers.html">Careers</a></li>
+          <li class="nav-item"><a href="blog.html">Blog</a></li>
+          <li class="nav-item"><a href="contact.html">Contact</a></li>
+          <li class="nav-item mobile-only"><a href="log In.html" class="btn-login">Log In</a></li>
+        </ul>
+
+        <div class="nav-actions">
+          <a href="log In.html" class="btn-login">Log In <i class="fa-solid fa-chevron-right" style="font-size: 12px;"></i></a>
+        </div>
+
+        <button class="mobile-toggle">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <section class="careers-hero reveal">
+    <div class="container">
+      <div class="badge reveal"><div class="badge-dot"></div> Join The Team</div>
+      <h1 style="font-size: 60px;" class="text-contrast reveal reveal-up">Shape the Future of <br> <span class="highlight">Finance</span> With us</h1>
+      <p style="max-width: 600px; margin: 20px auto; color: var(--text-light); opacity: 0.9;" class="text-contrast reveal reveal-up">We are a team of disruptors, dreamers, and designers building the next generation of financial solutions.</p>
+    </div>
+  </section>
+
+  <section class="culture-section light-section">
+    <div class="container">
+       <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center;">
+         <div class="reveal reveal-left">
+           <img src="./asset/culture.webp" alt="Team" style="width: 100%; border-radius: 40px; box-shadow: var(--shadow); object-fit: cover;">
+         </div>
+         <div class="reveal reveal-right">
+           <div class="section-tag">Life at Stackly</div>
+           <h2>Our Culture Is Built On Transparency and Trust.</h2>
+           <p style="margin: 30px 0; color: #555;">We empower our employees with the tools, technology, and autonomy they need to succeed in a fast-paced environment.</p>
+           <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 30px;" class="stagger-items">
+              <div class="hover-lift" style="padding: 25px; border-radius: 20px; border: 1px solid #eee;">
+                 <h4 style="margin-bottom: 10px;"><i class="fa-solid fa-earth-americas" style="color: var(--primary);"></i> Global Team</h4>
+                 <p style="font-size: 14px; color: #888;">Our team spans 30+ countries, collaborating across time zones.</p>
+              </div>
+              <div class="hover-lift" style="padding: 25px; border-radius: 20px; border: 1px solid #eee;">
+                 <h4 style="margin-bottom: 10px;"><i class="fa-solid fa-rocket" style="color: var(--primary);"></i> Fast Growth</h4>
+                 <p style="font-size: 14px; color: #888;">Industry-leading career progression with quarterly reviews.</p>
+              </div>
+           </div>
+         </div>
+       </div>
+    </div>
+  </section>
+
+  <!-- Benefits Section -->
+  <section class="dark-section" style="padding: 120px 0;">
+    <div class="container">
+      <div style="text-align: center; margin-bottom: 80px;" class="reveal">
+        <div class="section-tag" style="color: white; justify-content: center;">Why Join Us?</div>
+        <h2>Amazing <span class="highlight">Benefits</span> For You</h2>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 30px;" class="stagger-items">
+        <div class="hover-lift" style="background: rgba(255,255,255,0.05); padding: 40px; border-radius: 24px; border: 1px solid rgba(255,255,255,0.08); transition: all 0.4s ease;">
+           <div style="width: 60px; height: 60px; background: var(--primary-subtle); border-radius: 16px; display: flex; align-items: center; justify-content: center; margin-bottom: 25px;">
+             <i class="fa-solid fa-briefcase-medical" style="font-size: 24px; color: var(--primary);"></i>
+           </div>
+           <h4 style="margin-bottom: 12px; font-size: 18px;">Health Insurance</h4>
+           <p style="font-size: 14px; color: #888; line-height: 1.7;">Comprehensive medical, dental and vision coverage for you and your family.</p>
+        </div>
+        <div class="hover-lift" style="background: rgba(255,255,255,0.05); padding: 40px; border-radius: 24px; border: 1px solid rgba(255,255,255,0.08); transition: all 0.4s ease;">
+           <div style="width: 60px; height: 60px; background: var(--primary-subtle); border-radius: 16px; display: flex; align-items: center; justify-content: center; margin-bottom: 25px;">
+             <i class="fa-solid fa-laptop-code" style="font-size: 24px; color: var(--primary);"></i>
+           </div>
+           <h4 style="margin-bottom: 12px; font-size: 18px;">Latest Tech</h4>
+           <p style="font-size: 14px; color: #888; line-height: 1.7;">We provide best-in-class gear, software licences, and a home-office stipend.</p>
+        </div>
+        <div class="hover-lift" style="background: rgba(255,255,255,0.05); padding: 40px; border-radius: 24px; border: 1px solid rgba(255,255,255,0.08); transition: all 0.4s ease;">
+           <div style="width: 60px; height: 60px; background: var(--primary-subtle); border-radius: 16px; display: flex; align-items: center; justify-content: center; margin-bottom: 25px;">
+             <i class="fa-solid fa-umbrella-beach" style="font-size: 24px; color: var(--primary);"></i>
+           </div>
+           <h4 style="margin-bottom: 12px; font-size: 18px;">Infinite PTO</h4>
+           <p style="font-size: 14px; color: #888; line-height: 1.7;">Flexible time off so you can recharge and come back at your best.</p>
+        </div>
+        <div class="hover-lift" style="background: rgba(255,255,255,0.05); padding: 40px; border-radius: 24px; border: 1px solid rgba(255,255,255,0.08); transition: all 0.4s ease;">
+           <div style="width: 60px; height: 60px; background: var(--primary-subtle); border-radius: 16px; display: flex; align-items: center; justify-content: center; margin-bottom: 25px;">
+             <i class="fa-solid fa-graduation-cap" style="font-size: 24px; color: var(--primary);"></i>
+           </div>
+           <h4 style="margin-bottom: 12px; font-size: 18px;">Learning Budget</h4>
+           <p style="font-size: 14px; color: #888; line-height: 1.7;">Annual allowance for courses, books, and global conferences.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <section class="job-list">
+    <div class="container">
+      <div style="text-align: center; margin-bottom: 60px; font-size: 28px; " class="reveal">
+        <h2>Open <span class="highlight">Opportunities</span></h2>
+        <p style="color: #666; font-size: 18px; margin-top: 15px;">Apply today and start your professional journey with us.</p>
+      </div>
+
+      <div class="job-card hover-lift reveal" style="border-left: 4px solid var(--primary);">
+        <div class="job-info">
+          <div style="display: inline-block; background: rgba(160,228,148,0.12); color: var(--primary); font-size: 12px; font-weight: 700; padding: 4px 14px; border-radius: 20px; margin-bottom: 12px; border: 1px solid rgba(160,228,148,0.3);">Finance</div>
+          <h3>Lead Financial Analyst</h3>
+          <div class="job-meta">
+            <span><i class="fa-solid fa-location-dot"></i> New York, USA / Remote</span>
+            <span><i class="fa-solid fa-clock"></i> Full-time</span>
+            <span><i class="fa-solid fa-money-bill-wave"></i> $120kâ€“$160k</span>
+          </div>
+        </div>
+        <a href="404.html"><button class="btn-primary btn-magnetic" style="background: var(--dark); color: white; white-space: nowrap;">Apply Now</button></a>
+      </div>
+
+      <div class="job-card hover-lift reveal" style="border-left: 4px solid var(--primary);">
+        <div class="job-info">
+          <div style="display: inline-block; background: rgba(160,228,148,0.12); color: var(--primary); font-size: 12px; font-weight: 700; padding: 4px 14px; border-radius: 20px; margin-bottom: 12px; border: 1px solid rgba(160,228,148,0.3);">Design</div>
+          <h3>Senior UX Designer</h3>
+          <div class="job-meta">
+            <span><i class="fa-solid fa-location-dot"></i> London, UK / Remote</span>
+            <span><i class="fa-solid fa-clock"></i> Full-time</span>
+            <span><i class="fa-solid fa-money-bill-wave"></i> $95kâ€“$130k</span>
+          </div>
+        </div>
+        <a href="404.html"><button class="btn-primary btn-magnetic" style="background: var(--dark); color: white; white-space: nowrap;">Apply Now</button></a>
+      </div>
+
+      <div class="job-card hover-lift reveal" style="border-left: 4px solid var(--primary);">
+        <div class="job-info">
+          <div style="display: inline-block; background: rgba(160,228,148,0.12); color: var(--primary); font-size: 12px; font-weight: 700; padding: 4px 14px; border-radius: 20px; margin-bottom: 12px; border: 1px solid rgba(160,228,148,0.3);">Business</div>
+          <h3>Strategic Partnerships Manager</h3>
+          <div class="job-meta">
+            <span><i class="fa-solid fa-location-dot"></i> Singapore / Hybrid</span>
+            <span><i class="fa-solid fa-clock"></i> Full-time</span>
+            <span><i class="fa-solid fa-money-bill-wave"></i> $110kâ€“$150k</span>
+          </div>
+        </div>
+        <a href="404.html"><button class="btn-primary btn-magnetic" style="background: var(--dark); color: white; white-space: nowrap;">Apply Now</button></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid cyber-footer">
+        <div class="footer-logo-desc">
+          <div class="logo">
+            <a href="index.html"><img src="./asset/logo (5).webp" alt="Stackly"></a>
+          </div>
+          <p>Global leader in digital infrastructure protection and cyber resilience services. Trusted by 250+ Fortune 500 companies.</p>
+          <div class="social-links">
+            <a href="404.html"><i class="fa-brands fa-twitter"></i></a>
+            <a href="404.html"><i class="fa-brands fa-linkedin-in"></i></a>
+            <a href="404.html"><i class="fa-brands fa-github"></i></a>
+            <a href="404.html"><i class="fa-brands fa-instagram"></i></a>
+          </div>
+        </div>
+
+        <div class="footer-links">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="loan.html">Loans</a></li>
+
+          </ul>
+        </div>
+
+        <div class="footer-links">
+          <h4>Legal</h4>
+          <ul>
+            <li><a href="careers.html">Careers</a></li>
+            <li><a href="blog.html">Blog</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </div>
+
+        <div class="footer-newsletter">
+          <h4>Newsletter</h4>
+          <p>Get latest security news directly in your inbox.</p>
+          <form class="newsletter-form">
+            <input type="email" placeholder="Email Address" required>
+            <button type="submit" class="btn-join">Join</button>
+          </form>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 Stackly Technologies Inc. All rights reserved.</p>
+        <div class="footer-bottom-links">
+          <a href="404.html">Privacy Policy</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+  
+  <script src="main.js"></script>
+</body>
+</html>

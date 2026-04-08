@@ -1,0 +1,405 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Services - Stackly Finance</title>
+
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Urbanist:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .services-hero {
+      padding: 180px 0 100px;
+      text-align: center;
+      background: url('asset/hero.webp') no-repeat center center / cover;
+      position: relative;
+      z-index: 1;
+    }
+    .services-hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(rgba(6,9,26,0.85), rgba(6,10,24,0.75));
+      z-index: -1;
+    }
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+      gap: 30px;
+      padding: 80px 0;
+    }
+    .service-card {
+      background: var(--dark-accent);
+      border-radius: 24px;
+      padding: 40px;
+      border: 1px solid var(--glass-border);
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    .service-card:hover {
+      transform: translateY(-10px);
+      border-color: var(--primary);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+    }
+    .service-card > i {
+      font-size: 40px;
+      color: var(--primary);
+      margin-bottom: 25px;
+      display: block;
+    }
+    .service-card h3 {
+      font-size: 24px;
+      margin-bottom: 15px;
+    }
+    .service-card p {
+      color: var(--text-muted);
+      margin-bottom: 25px;
+    }
+    .service-card a {
+      color: var(--primary);
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 16px;
+    }
+    .service-card a i {
+      font-size: 16px !important;
+      margin-bottom: 0 !important;
+      transition: transform 0.3s ease;
+    }
+    .service-card a:hover i {
+      transform: translateX(5px);
+    }
+
+    @media (max-width: 768px) {
+      .services-grid { grid-template-columns: 1fr; }
+      .service-card { padding: 30px; }
+      .services-hero h1 { font-size: 38px !important; }
+      .services-hero p { font-size: 16px !important; }
+    }
+
+    .service-bg-card {
+      background-size: cover !important;
+      background-position: center !important;
+      position: relative;
+      z-index: 1;
+      border: none !important;
+      min-height: 420px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      overflow: hidden;
+    }
+    .service-bg-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom, rgba(6, 9, 26, 0.45) 0%, rgba(6, 10, 24, 0.92) 100%);
+      z-index: -1;
+      transition: background 0.4s ease;
+    }
+    .service-bg-card:hover::before {
+      background: linear-gradient(to bottom, rgba(6, 9, 26, 0.35) 0%, rgba(6, 10, 24, 0.75) 100%);
+    }
+    .service-bg-card i {
+      color: var(--primary) !important;
+      margin-top: 0 !important;
+    }
+    .service-bg-card h3, .service-bg-card p, .service-bg-card a {
+      color: white !important;
+    }
+    .service-bg-card a {
+      font-weight: 700;
+      opacity: 0.9;
+    }
+    .service-bg-card a:hover {
+      opacity: 1;
+      color: var(--primary) !important;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header (Same as index) -->
+  <header id="header">
+    <div class="container">
+      <nav>
+        <div class="logo">
+          <a href="index.html"><img src="./asset/logo (5).webp" alt="Stackly"></a>
+        </div>
+
+
+
+        <ul class="nav-links">
+          <li class="nav-item"><a href="index.html">Home</a></li>
+          <li class="nav-item"><a href="about.html">About</a></li>
+          <li class="nav-item active"><a href="services.html">Services</a></li>
+          <li class="nav-item"><a href="loan.html">Loans</a></li>
+          <li class="nav-item"><a href="careers.html">Careers</a></li>
+          <li class="nav-item"><a href="blog.html">Blog</a></li>
+          <li class="nav-item"><a href="contact.html">Contact</a></li>
+          <li class="nav-item mobile-only"><a href="log In.html" class="btn-login">Log In</a></li>
+        </ul>
+
+        <div class="nav-actions">
+          <a href="log In.html" class="btn-login">Log In <i class="fa-solid fa-chevron-right" style="font-size: 12px;"></i></a>
+        </div>
+
+        <button class="mobile-toggle">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Services Hero -->
+  <section class="services-hero">
+    <div class="container reveal reveal-up">
+      <div class="badge"><div class="badge-dot"></div> Our Expertise</div>
+      <h1 class="text-contrast" style="font-size: 60px;">Professional <span class="highlight">Financial</span> Solutions</h1>
+      <p class="text-contrast" style="max-width: 600px; margin: 20px auto; color: var(--text-light); opacity: 0.9;">Explore our range of comprehensive financial solutions designed to empower your business and drive strategic growth.</p>
+    </div>
+  </section>
+
+  <!-- Services Grid -->
+  <section class="light-section reveal" style="padding: 100px 0;">
+    <div class="container stagger-items">
+      <div class="services-grid">
+        <div class="service-card service-bg-card hover-lift reveal reveal-up" style="background-image: url('./asset/consulting.webp');">
+          <i class="fa-solid fa-chart-line"></i>
+          <h3>Risk Management</h3>
+          <p>Analyzing and mitigating potential risks to ensure sustainable growth and financial stability for your enterprise.</p>
+          <a href="404.html">Learn More <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+        <div class="service-card service-bg-card hover-lift reveal reveal-up" style="background-image: url('./asset/success.webp'); transition-delay: 0.1s;">
+          <i class="fa-solid fa-vault"></i>
+          <h3>Tax Consulting</h3>
+          <p>Navigating complex tax landscapes with expert guidance to optimize your business's financial health.</p>
+          <a href="404.html">Learn More <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+        <div class="service-card service-bg-card hover-lift reveal reveal-up" style="background-image: url('./asset/team.webp'); transition-delay: 0.2s;">
+          <i class="fa-solid fa-handshake"></i>
+          <h3>Mergers & Acquisitions</h3>
+          <p>Providing strategic support and thorough due diligence for successful business expansions and integrations.</p>
+          <a href="404.html">Learn More <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+        <div class="service-card service-bg-card hover-lift reveal reveal-up" style="background-image: url('./asset/performance.webp');">
+          <i class="fa-solid fa-money-bill-trend-up"></i>
+          <h3>Wealth Management</h3>
+          <p>Creating personalized investment strategies to build and preserve wealth across generations.</p>
+          <a href="404.html">Learn More <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+        <div class="service-card service-bg-card hover-lift reveal reveal-up" style="background-image: url('./asset/culture.webp'); transition-delay: 0.1s;">
+          <i class="fa-solid fa-building-columns"></i>
+          <h3>Audit & Assurance</h3>
+          <p>Ensuring compliance and transparency through meticulous financial auditing and reporting services.</p>
+          <a href="404.html">Learn More <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+        <div class="service-card service-bg-card hover-lift reveal reveal-up" style="background-image: url('./asset/hero.webp'); transition-delay: 0.2s;">
+          <i class="fa-solid fa-shuffle"></i>
+          <h3>Corporate Restructuring</h3>
+          <p>Optimizing organizational structures to improve efficiency, reduce costs, and enhance overall performance.</p>
+          <a href="404.html">Learn More <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+        <div class="service-card service-bg-card hover-lift reveal reveal-up" style="background-image: url('./asset/performance.webp');">
+          <i class="fa-solid fa-laptop-code"></i>
+          <h3>Digital Transformation</h3>
+          <p>Leveraging cutting-edge technologies to modernize your operations and create sustainable competitive advantages.</p>
+          <a href="404.html">Learn More <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+        <div class="service-card service-bg-card hover-lift reveal reveal-up" style="background-image: url('./asset/success.webp'); transition-delay: 0.1s;">
+          <i class="fa-solid fa-leaf"></i>
+          <h3>Sustainability Consulting</h3>
+          <p>Developing ESG strategies that align environmental responsibility with long-term financial profitability.</p>
+          <a href="404.html">Learn More <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Who We Serve -->
+  <section class="light-section" style="padding: 120px 0; border-top: 1px solid #f0f0f0;">
+    <div class="container">
+      <div style="text-align: center; margin-bottom: 80px;">
+        <div class="section-tag" style="justify-content: center;">Our Focus</div>
+        <h2>Who We <span class="highlight">Serve</span></h2>
+        <p style="color: #666; max-width: 600px; margin: 20px auto;">We provide specialized financial frameworks tailored to the unique scales and challenges of modern organizations.</p>
+      </div>
+
+      <div class="stagger-items" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px;">
+        <div class="reveal reveal-up" style="background: #fff; padding: 50px; border-radius: 30px; border: 1px solid #eee; text-align: center;">
+          <div style="width: 60px; height: 60px; background: var(--primary-subtle); color: var(--primary); border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 24px; margin: 0 auto 25px;">
+            <i class="fa-solid fa-shop"></i>
+          </div>
+          <h3 style="font-size: 24px; margin-bottom: 15px;">Early Stage & SMBs</h3>
+          <p style="color: #666;">Scalable accounting and advisory services designed to fuel rapid growth and maintain fiscal discipline from day one.</p>
+        </div>
+        
+        <div class="reveal reveal-up" style="background: #fff; padding: 50px; border-radius: 30px; border: 1px solid #eee; text-align: center; transition-delay: 0.1s;">
+          <div style="width: 60px; height: 60px; background: var(--primary-subtle); color: var(--primary); border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 24px; margin: 0 auto 25px;">
+            <i class="fa-solid fa-building"></i>
+          </div>
+          <h3 style="font-size: 24px; margin-bottom: 15px;">Mid-Market Corps</h3>
+          <p style="color: #666;">Complex tax strategies and audit readiness for maturing companies navigating acquisitions and market expansion.</p>
+        </div>
+
+        <div class="reveal reveal-up" style="background: #fff; padding: 50px; border-radius: 30px; border: 1px solid #eee; text-align: center; transition-delay: 0.2s;">
+          <div style="width: 60px; height: 60px; background: var(--primary-subtle); color: var(--primary); border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 24px; margin: 0 auto 25px;">
+            <i class="fa-solid fa-city"></i>
+          </div>
+          <h3 style="font-size: 24px; margin-bottom: 15px;">Global Enterprises</h3>
+          <p style="color: #666;">Institutional-grade capital market advisory and high-compliance reporting for multinational conglomerates.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Our Strategic Process -->
+  <section class="dark-section overlay-dark reveal" style="padding: 120px 0; background: url('./asset/process-bg.webp') no-repeat center center / cover;">
+    <div class="container">
+      <div style="text-align: center; margin-bottom: 80px;">
+        <div class="section-tag" style="justify-content: center;">Strategic Process</div>
+        <h2 style="color: white;">How We Deliver <span class="highlight">Excellence</span></h2>
+      </div>
+      <div class="stagger-items" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px;">
+        <div class="reveal reveal-up" style="text-align: center;">
+          <div style="width: 80px; height: 80px; background: var(--primary); color: var(--dark); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 30px; font-weight: 800; margin: 0 auto 30px;">01</div>
+          <h3 style="color: white; margin-bottom: 20px;">Discovery</h3>
+          <p style="color: #ccc; line-height: 1.8;">Comprehensive deep-dive into your financial ecosystem to identify untapped growth opportunities and risks.</p>
+        </div>
+        <div class="reveal reveal-up" style="text-align: center; transition-delay: 0.2s;">
+          <div style="width: 80px; height: 80px; background: var(--primary); color: var(--dark); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 30px; font-weight: 800; margin: 0 auto 30px;">02</div>
+          <h3 style="color: white; margin-bottom: 20px;">Strategy</h3>
+          <p style="color: #ccc; line-height: 1.8;">Custom-tailored frameworks designed to align your corporate objectives with global market trends and fiscal efficiency.</p>
+        </div>
+        <div class="reveal reveal-up" style="text-align: center; transition-delay: 0.4s;">
+          <div style="width: 80px; height: 80px; background: var(--primary); color: var(--dark); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 30px; font-weight: 800; margin: 0 auto 30px;">03</div>
+          <h3 style="color: white; margin-bottom: 20px;">Optimization</h3>
+          <p style="color: #ccc; line-height: 1.8;">Continuous monitoring and fine-tuning of implemented strategies to ensure maximum ROI and long-term stability.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Impact Section -->
+  <section class="light-section" style="padding: 100px 0; border-bottom: 1px solid #f0f0f0;">
+    <div class="container">
+      <div style="display: flex; justify-content: space-between; align-items: center;" class="stagger-items">
+        <div class="reveal reveal-up" style="text-align: center;">
+          <h2 style="font-size: 60px; margin-bottom: 10px;" class="counter">500+</h2>
+          <p style="color: #666; font-weight: 700; text-transform: uppercase; font-size: 14px;">Success Projects</p>
+        </div>
+        <div class="reveal reveal-up" style="text-align: center; transition-delay: 0.1s;">
+          <h2 style="font-size: 60px; margin-bottom: 10px;" class="counter">1.2B</h2>
+          <p style="color: #666; font-weight: 700; text-transform: uppercase; font-size: 14px;">Assets Managed</p>
+        </div>
+        <div class="reveal reveal-up" style="text-align: center; transition-delay: 0.2s;">
+          <h2 style="font-size: 60px; margin-bottom: 10px;" class="counter">25%</h2>
+          <p style="color: #666; font-weight: 700; text-transform: uppercase; font-size: 14px;">Avg ROI Boost</p>
+        </div>
+        <div class="reveal reveal-up" style="text-align: center; transition-delay: 0.3s;">
+          <h2 style="font-size: 60px; margin-bottom: 10px;" class="counter">15+</h2>
+          <p style="color: #666; font-weight: 700; text-transform: uppercase; font-size: 14px;">Global Markets</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ Section -->
+  <section class="light-section" style="padding: 120px 0;">
+    <div class="container" style="max-width: 900px;">
+      <div style="text-align: center; margin-bottom: 60px;">
+        <div class="section-tag" style="justify-content: center;">FAQ</div>
+        <h2>Common <span class="highlight">Questions</span></h2>
+      </div>
+      <div class="faq-container">
+        <div class="reveal reveal-up" style="margin-bottom: 20px; border: 1px solid #eee; border-radius: 16px; padding: 25px;">
+          <h4 style="margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; cursor: pointer;">What industries do you specialize in? <i class="fa-solid fa-plus" style="font-size: 14px; color: var(--primary);"></i></h4>
+          <p style="color: #666; font-size: 15px;">We provide expert financial consulting across various sectors, including Fintech, Healthcare, Energy, and Global Manufacturing, with a secondary focus on emerging digital markets.</p>
+        </div>
+        <div class="reveal reveal-up" style="margin-bottom: 20px; border: 1px solid #eee; border-radius: 16px; padding: 25px; transition-delay: 0.1s;">
+          <h4 style="margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; cursor: pointer;">How does Stackly handle data security? <i class="fa-solid fa-plus" style="font-size: 14px; color: var(--primary);"></i></h4>
+          <p style="color: #666; font-size: 15px;">Security is our top priority. We utilize enterprise-grade encryption and strictly adhere to international financial data protection standards (GDPR, PCI-DSS) to keep your information safe.</p>
+        </div>
+        <div class="reveal reveal-up" style="margin-bottom: 20px; border: 1px solid #eee; border-radius: 16px; padding: 25px; transition-delay: 0.2s;">
+          <h4 style="margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; cursor: pointer;">Can you assist with international market entry? <i class="fa-solid fa-plus" style="font-size: 14px; color: var(--primary);"></i></h4>
+          <p style="color: #666; font-size: 15px;">Yes, our global network of finance experts provides thorough market analysis and fiscal strategy to help your business transition smoothly into new international territories.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="cta-section reveal reveal-up" style="padding: 100px 0; background: var(--dark-accent); text-align: center; border-top: 1px solid var(--glass-border);">
+    <div class="container">
+      <h2 style="font-size: 48px; margin-bottom: 25px;">Ready to <span class="highlight">Transform</span> Your Finances?</h2>
+      <p style="color: var(--text-muted); max-width: 600px; margin: 0 auto 40px; font-size: 18px;">Join 500+ successful organizations that trust Stackly for strategic financial mastery.</p>
+      <a href="contact.html" class="btn-primary btn-magnetic">Get Started Now <i class="fa-solid fa-arrow-right"></i></a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid cyber-footer">
+        <div class="footer-logo-desc">
+          <div class="logo">
+            <a href="index.html"><img src="./asset/logo (5).webp" alt="Stackly"></a>
+          </div>
+          <p>Global leader in digital infrastructure protection and cyber resilience services. Trusted by 250+ Fortune 500 companies.</p>
+          <div class="social-links">
+            <a href="404.html"><i class="fa-brands fa-twitter"></i></a>
+            <a href="404.html"><i class="fa-brands fa-linkedin-in"></i></a>
+            <a href="404.html"><i class="fa-brands fa-github"></i></a>
+            <a href="404.html"><i class="fa-brands fa-instagram"></i></a>
+          </div>
+        </div>
+
+        <div class="footer-links">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="loan.html">Loans</a></li>
+
+          </ul>
+        </div>
+
+        <div class="footer-links">
+          <h4>Legal</h4>
+          <ul>
+            <li><a href="careers.html">Careers</a></li>
+            <li><a href="blog.html">Blog</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </div>
+
+        <div class="footer-newsletter">
+          <h4>Newsletter</h4>
+          <p>Get latest security news directly in your inbox.</p>
+          <form class="newsletter-form">
+            <input type="email" placeholder="Email Address" required>
+            <button type="submit" class="btn-join">Join</button>
+          </form>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 Stackly Technologies Inc. All rights reserved.</p>
+        <div class="footer-bottom-links">
+          <a href="404.html">Privacy Policy</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+  
+  <script src="main.js"></script>
+</body>
+</html>
+

@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Premium Dashboard - Stackly Finance</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Urbanist:ital,wght@0,100..900;1,100..900&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    :root {
+      --dash-bg: #03050c;
+      --dash-card: rgba(255, 255, 255, 0.02);
+      --dash-card-hover: rgba(255, 255, 255, 0.05);
+      --dash-border: rgba(255, 255, 255, 0.06);
+      --dash-primary-glow: rgba(160, 228, 148, 0.2);
+      --sidebar-width: 260px;
+      --primary: #A0E494;
+      --accent-blue: #64a0f0;
+    }
+
+    /* Glass Panels */
+    .glass-panel {
+      background: rgba(13, 21, 48, 0.4);
+      backdrop-filter: blur(20px);
+      border: 1px solid var(--dash-border);
+      border-radius: 20px;
+      transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+    }
+    
+    .glass-panel:hover {
+      background: rgba(13, 21, 48, 0.6);
+      border-color: rgba(160, 228, 148, 0.3);
+      transform: translateY(-4px);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.4), 0 0 20px rgba(160, 228, 148, 0.05);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--dash-bg);
+      background-image: 
+        radial-gradient(circle at 20% 20%, rgba(160, 228, 148, 0.03) 0%, transparent 40%),
+        radial-gradient(circle at 80% 80%, rgba(100, 160, 240, 0.03) 0%, transparent 40%);
+      color: #e8edf5;
+      font-family: 'Inter', sans-serif;
+      display: flex;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ─── Sidebar ─── */
+    .sidebar {
+      width: var(--sidebar-width);
+      height: 100vh;
+      background: rgba(3, 5, 12, 0.8);
+      backdrop-filter: blur(40px);
+      border-right: 1px solid var(--dash-border);
+      padding: 32px 16px;
+      position: fixed;
+      left: 0; top: 0;
+      display: flex;
+      flex-direction: column;
+      z-index: 200;
+    }
+
+    .logo-container { padding: 0 12px; margin-bottom: 40px; }
+    .logo-container img { height: 38px; filter: drop-shadow(0 0 10px var(--dash-primary-glow)); }
+
+    .nav-section-label {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: rgba(255,255,255,0.2);
+      padding: 0 12px;
+      margin: 24px 0 12px;
+    }
+
+    .sidebar-link {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 16px;
+      border-radius: 12px;
+      color: rgba(255,255,255,0.4);
+      margin-bottom: 4px;
+      font-weight: 500;
+      font-size: 14px;
+      transition: all 0.3s ease;
+      text-decoration: none;
+    }
+
+    .sidebar-link i { font-size: 16px; width: 20px; text-align: center; }
+    .sidebar-link:hover { color: #fff; background: rgba(255,255,255,0.05); }
+    .sidebar-link.active {
+      color: var(--primary);
+      background: rgba(160, 228, 148, 0.08);
+      box-shadow: inset 0 0 20px rgba(160, 228, 148, 0.05);
+    }
+
+    /* ─── Main Content ─── */
+    .main-content {
+      margin-left: var(--sidebar-width);
+      flex: 1;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .dash-header {
+      display: flex;
+      align-items: center;
+      padding: 20px 60px;
+      background: rgba(3, 5, 12, 0.6);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--dash-border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .header-search {
+      flex: 1;
+      max-width: 400px;
+      position: relative;
+    }
+
+    .header-search input {
+      width: 100%;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid var(--dash-border);
+      padding: 12px 16px 12px 42px;
+      border-radius: 14px;
+      color: white;
+      font-size: 14px;
+      outline: none;
+      transition: all 0.3s ease;
+    }
+
+    .header-search input:focus { border-color: var(--primary); background: rgba(255,255,255,0.06); }
+    .header-search i { position: absolute; left: 16px; top: 50%; transform: translateY(-50%); color: rgba(255,255,255,0.2); }
+
+    .header-right { display: flex; align-items: center; gap: 20px; margin-left: auto; }
+
+    .notif-btn {
+      width: 42px; height: 42px;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid var(--dash-border);
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      color: rgba(255,255,255,0.6);
+      cursor: pointer;
+      position: relative;
+    }
+
+    .user-info {
+      display: flex; align-items: center; gap: 12px;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid var(--dash-border);
+      padding: 6px 16px 6px 6px;
+      border-radius: 14px;
+    }
+
+    .user-avatar { width: 34px; height: 34px; border-radius: 10px; overflow: hidden; }
+    .user-avatar img { width: 100%; height: 100%; object-fit: cover; }
+
+    .page-body { padding: 40px 60px; }
+
+    .page-title-row h2 { font-size: 28px; font-weight: 800; font-family: 'Urbanist', sans-serif; }
+    .page-title-row p { color: rgba(255,255,255,0.4); font-size: 14px; margin-top: 4px; }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+      margin: 32px 0;
+    }
+
+    .stat-card-premium {
+      padding: 24px;
+      background: linear-gradient(135deg, rgba(255,255,255,0.05) 0%, rgba(255,255,255,0.01) 100%);
+      border: 1px solid var(--dash-border);
+      border-radius: 20px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .stat-card-premium::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: radial-gradient(circle at top right, rgba(160, 228, 148, 0.05), transparent 60%);
+    }
+
+    .stat-card-premium .label { font-size: 11px; font-weight: 700; color: rgba(255,255,255,0.3); text-transform: uppercase; letter-spacing: 1px; }
+    .stat-card-premium .value { font-size: 24px; font-weight: 800; color: #fff; margin: 8px 0; display: block; }
+    .stat-card-premium .trend { font-size: 12px; font-weight: 600; }
+
+    .chart-panel {
+      padding: 32px;
+      margin-bottom: 32px;
+    }
+
+    .area-chart {
+      height: 240px;
+      display: flex;
+      align-items: flex-end;
+      gap: 8px;
+      padding-top: 20px;
+    }
+
+    .chart-col {
+      flex: 1;
+      background: linear-gradient(180deg, var(--primary) 0%, rgba(160, 228, 148, 0.1) 100%);
+      border-radius: 6px 6px 2px 2px;
+      position: relative;
+      transition: all 0.6s cubic-bezier(0.165, 0.84, 0.44, 1);
+    }
+
+    .chart-col:nth-child(even) { background: linear-gradient(180deg, var(--accent-blue) 0%, rgba(100, 160, 240, 0.1) 100%); }
+
+    .bottom-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr;
+      gap: 32px;
+    }
+
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .data-table th { text-align: left; padding: 16px; font-size: 11px; color: rgba(255,255,255,0.3); text-transform: uppercase; border-bottom: 1px solid var(--dash-border); }
+    .data-table td { padding: 16px; font-size: 14px; border-bottom: 1px solid rgba(255,255,255,0.02); }
+
+    .status-badge {
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      background: rgba(160, 228, 148, 0.1);
+      color: var(--primary);
+    }
+
+    /* Animations */
+    @keyframes glowPulse {
+      0% { box-shadow: 0 0 5px rgba(160, 228, 148, 0.1); }
+      50% { box-shadow: 0 0 20px rgba(160, 228, 148, 0.2); }
+      100% { box-shadow: 0 0 5px rgba(160, 228, 148, 0.1); }
+    }
+
+    .pulse { animation: glowPulse 2s infinite; }
+
+    /* Responsive */
+    @media (max-width: 1200px) {
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+      .bottom-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 768px) {
+      .sidebar { transform: translateX(-100%); width: 260px; }
+      .sidebar.active { transform: translateX(0); }
+      .main-content { margin-left: 0; }
+      .dash-header, .page-body { padding-left: 20px; padding-right: 20px; }
+      .stats-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ═══ Sidebar ═══ -->
+  <aside class="sidebar reveal-left reveal" id="sidebar">
+    <div class="logo-container">
+      <a href="index.html"><img src="./asset/logo (5).webp" alt="Stackly"></a>
+    </div>
+
+    <div class="nav-section-label">Main Menu</div>
+    <nav style="flex: 1; display: flex; flex-direction: column; gap: 4px; justify-content: flex-start; align-items: stretch;">
+      <a href="#" class="sidebar-link active">
+        <i class="fa-solid fa-house"></i> <span>Overview</span>
+      </a>
+      <a href="404.html" class="sidebar-link">
+        <i class="fa-solid fa-wallet"></i> <span>My Assets</span>
+      </a>
+      <a href="404.html" class="sidebar-link">
+        <i class="fa-solid fa-repeat"></i> <span>Transactions</span>
+      </a>
+      <a href="loan.html" class="sidebar-link">
+        <i class="fa-solid fa-university"></i> <span>Lending</span>
+      </a>
+
+      <div class="nav-section-label" style="margin-top: 24px;">Tools</div>
+      <a href="404.html" class="sidebar-link">
+        <i class="fa-solid fa-shield-halved"></i> <span>Security</span>
+      </a>
+      <a href="404.html" class="sidebar-link">
+        <i class="fa-solid fa-chart-line"></i> <span>Analytics</span>
+      </a>
+    </nav>
+
+    <div class="sidebar-bottom">
+      <a href="404.html" class="sidebar-link">
+        <i class="fa-solid fa-gear"></i> <span>Settings</span>
+      </a>
+      <a href="log In.html" class="sidebar-link" style="color: #ff4d4d;">
+        <i class="fa-solid fa-power-off"></i> <span>Sign Out</span>
+      </a>
+    </div>
+  </aside>
+
+  <!-- ═══ Main Content ═══ -->
+  <main class="main-content">
+
+    <!-- Header Bar -->
+    <header class="dash-header">
+      <div class="mobile-menu-btn" id="dash-toggle">
+        <i class="fa-solid fa-bars"></i>
+      </div>
+
+      <div class="header-search">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input type="text" placeholder="Search transactions, assets, or tools...">
+      </div>
+
+      <div class="header-right">
+        <div class="notif-btn">
+          <a href="404.html"><i class="fa-solid fa-bell"></i></a>
+          <span class="notif-dot"></span>
+        </div>
+
+        <div class="user-info">
+          <div class="user-avatar">
+            <img src="https://ui-avatars.com/api/?name=Jonathan+Wick&background=A0E494&color=06091A" alt="Profile">
+          </div>
+          <div class="user-text">
+            <span class="user-name">Jonathan Wick</span>
+            <span class="user-role">Enterprise Partner</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Page Body -->
+    <div class="page-body">
+
+      <!-- Page Title Row -->
+      <div class="page-title-row">
+        <div>
+          <h2>Enterprise Portal: Jonathan Wick 👋</h2>
+          <p>Global partner network and distribution metrics are live.</p>
+        </div>
+        <div class="date-badge glass-panel pulse" style="background: rgba(160, 228, 148, 0.05); color: var(--primary);">
+          <i class="fa-solid fa-signal" style="margin-right: 8px;"></i>
+          Network Status: Optimal
+        </div>
+      </div>
+
+      <!-- Enterprise Stats Grid -->
+      <div class="stats-grid">
+        <div class="stat-card-premium glass-panel">
+          <span class="label">Partner Revenue</span>
+          <span class="value">$842,500</span>
+          <span class="trend" style="color:#2ecc71;">+18.4% WoW</span>
+        </div>
+        <div class="stat-card-premium glass-panel">
+          <span class="label">Active Nodes</span>
+          <span class="value">1,204</span>
+          <span class="trend" style="color:#2ecc71;">+12 new today</span>
+        </div>
+        <div class="stat-card-premium glass-panel">
+          <span class="label">Pending Payouts</span>
+          <span class="value">$124,000</span>
+          <span class="trend" style="color:rgba(255,255,255,0.4);">Processing 48h</span>
+        </div>
+        <div class="stat-card-premium glass-panel">
+          <span class="label">Avg Yield Rate</span>
+          <span class="value">4.85%</span>
+          <span class="trend" style="color:#ff4d4d;">-0.2% vs avg</span>
+        </div>
+      </div>
+
+      <!-- Growth Chart Panel -->
+      <div class="chart-panel glass-panel">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px;">
+          <h3>Network Distribution Growth</h3>
+          <div style="display: flex; gap: 16px;">
+            <div style="display:flex; align-items:center; gap:6px; font-size:11px; opacity:0.6;"><i class="fa-solid fa-circle" style="color:var(--primary); font-size:8px;"></i> Revenue</div>
+            <div style="display:flex; align-items:center; gap:6px; font-size:11px; opacity:0.6;"><i class="fa-solid fa-circle" style="color:var(--accent-blue); font-size:8px;"></i> Volume</div>
+          </div>
+        </div>
+        <div class="area-chart">
+          <!-- Multi-layered bars for area look -->
+          <div class="chart-col" style="height: 40%;"></div>
+          <div class="chart-col" style="height: 65%;"></div>
+          <div class="chart-col" style="height: 45%;"></div>
+          <div class="chart-col" style="height: 80%;"></div>
+          <div class="chart-col" style="height: 60%;"></div>
+          <div class="chart-col" style="height: 95%;"></div>
+          <div class="chart-col" style="height: 75%;"></div>
+          <div class="chart-col" style="height: 100%;"></div>
+          <div class="chart-col" style="height: 85%;"></div>
+          <div class="chart-col" style="height: 90%;"></div>
+          <div class="chart-col" style="height: 70%;"></div>
+          <div class="chart-col" style="height: 80%;"></div>
+        </div>
+      </div>
+
+      <div class="bottom-grid">
+        <!-- Distribution Log Table -->
+        <div class="glass-panel" style="padding: 24px;">
+          <h3 style="margin-bottom: 20px;">Recent Distributions</h3>
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Partner ID</th>
+                <th>Region</th>
+                <th>Amount</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span style="font-family: monospace; color: var(--primary);">PX-8842</span></td>
+                <td>North America</td>
+                <td style="font-weight: 700;">+$12,400</td>
+                <td><span class="status-badge">Settled</span></td>
+              </tr>
+              <tr>
+                <td><span style="font-family: monospace; color: var(--primary);">PX-9102</span></td>
+                <td>European Union</td>
+                <td style="font-weight: 700;">+$8,920</td>
+                <td><span class="status-badge">Settled</span></td>
+              </tr>
+              <tr>
+                <td><span style="font-family: monospace; color: var(--primary);">PX-7721</span></td>
+                <td>Asia Pacific</td>
+                <td style="font-weight: 700;">+$15,100</td>
+                <td><span class="status-badge">Settled</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Regional Health -->
+        <div class="glass-panel" style="padding: 24px;">
+          <h3 style="margin-bottom: 20px;">Regional Uptime Health</h3>
+          <div style="display: flex; flex-direction: column; gap: 20px;">
+            <div>
+              <div style="display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 8px;">
+                <span>Dallas (US-EAST-1)</span>
+                <span style="color: var(--primary);">99.98%</span>
+              </div>
+              <div style="height: 4px; background: rgba(255,255,255,0.05); border-radius: 2px;">
+                <div style="width: 99.9%; height: 100%; background: var(--primary); border-radius: 2px;"></div>
+              </div>
+            </div>
+            <div>
+              <div style="display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 8px;">
+                <span>Berlin (EU-CENTRAL-1)</span>
+                <span style="color: var(--primary);">99.99%</span>
+              </div>
+              <div style="height: 4px; background: rgba(255,255,255,0.05); border-radius: 2px;">
+                <div style="width: 100%; height: 100%; background: var(--primary); border-radius: 2px;"></div>
+              </div>
+            </div>
+            <div>
+              <div style="display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 8px;">
+                <span>Tokyo (AP-NORTHEAST-1)</span>
+                <span style="color: #f1c40f;">98.42%</span>
+              </div>
+              <div style="height: 4px; background: rgba(255,255,255,0.05); border-radius: 2px;">
+                <div style="width: 98.4%; height: 100%; background: #f1c40f; border-radius: 2px;"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <script src="main.js"></script>
+  <script>
+    // Animate chart bars on load
+    window.addEventListener('load', () => {
+      const bars = document.querySelectorAll('.chart-col');
+      bars.forEach((bar, index) => {
+        const targetHeight = bar.style.height;
+        bar.style.height = '0%';
+        setTimeout(() => {
+          bar.style.height = targetHeight;
+        }, 100 + (index * 40));
+      });
+    });
+
+    // Mobile Sidebar Support
+    const dashBtn = document.getElementById('dash-toggle');
+    const sidebar = document.getElementById('sidebar');
+    if (dashBtn && sidebar) {
+      dashBtn.addEventListener('click', () => {
+        sidebar.classList.toggle('active');
+      });
+    }
+  </script>
+</body>
+</html>

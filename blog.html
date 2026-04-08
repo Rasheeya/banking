@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blog -Stackly  Finance</title>
+
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Urbanist:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .blog-hero {
+      padding: 180px 0 100px;
+      text-align: center;
+      background: url('asset/hero.webp') no-repeat center center / cover;
+      position: relative;
+      z-index: 1;
+      color: white;
+    }
+
+    .blog-hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(rgba(6,9,26,0.88), rgba(6,10,24,0.80));
+      z-index: -1;
+    }
+    .blog-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+      gap: 40px;
+      padding: 100px 0;
+      background: white;
+      color: var(--text-dark);
+    
+    }
+    .blog-card {
+      border-radius: 24px;
+      overflow: hidden;
+      background: #fdfdfd;
+      border: 1px solid #eee;
+      transition: all 0.3s ease;
+    }
+    .blog-card:hover {
+      transform: translateY(-10px);
+      box-shadow: var(--shadow);
+      border-color: var(--primary);
+    }
+    .blog-img {
+      width: 100%;
+      height: 250px;
+      object-fit: cover;
+    }
+    .blog-content {
+      padding: 30px;
+    }
+    .blog-tag {
+      padding: 5px 12px;
+      background: var(--primary);
+      color: var(--dark);
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+      display: inline-block;
+    }
+    .blog-content h3 {
+      font-size: 24px;
+      margin-bottom: 15px;
+      line-height: 1.4;
+    }
+    .blog-content p {
+      color: #666;
+      font-size: 16px;
+      margin-bottom: 25px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header id="header">
+    <div class="container">
+      <nav>
+        <div class="logo">
+          <a href="index.html"><img src="./asset/logo (5).webp" alt="Stackly"></a>
+        </div>
+
+
+
+        <ul class="nav-links">
+          <li class="nav-item"><a href="index.html">Home</a></li>
+          <li class="nav-item"><a href="about.html">About</a></li>
+          <li class="nav-item"><a href="services.html">Services</a></li>
+          <li class="nav-item"><a href="loan.html">Loans</a></li>
+          <li class="nav-item"><a href="careers.html">Careers</a></li>
+          <li class="nav-item active"><a href="blog.html">Blog</a></li>
+          <li class="nav-item"><a href="contact.html">Contact</a></li>
+          <li class="nav-item mobile-only"><a href="log In.html" class="btn-login">Log In</a></li>
+        </ul>
+
+        <div class="nav-actions">
+          <a href="log In.html" class="btn-login">Log In <i class="fa-solid fa-chevron-right" style="font-size: 12px;"></i></a>
+        </div>
+
+        <button class="mobile-toggle">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <section class="blog-hero reveal">
+    <div class="container">
+      <div class="badge reveal"><div class="badge-dot"></div> Knowledge Base</div>
+      <h1 class="text-contrast reveal reveal-up" style="font-size: 60px; transition-delay: 0.1s;">Insights & <span class="highlight">Analysis</span></h1>
+      <p class="text-contrast reveal reveal-up" style="max-width: 600px; margin: 20px auto; color: var(--text-light); opacity: 0.9; transition-delay: 0.2s;">Discover the latest trends in global finance, investment strategies, and corporate consulting.</p>
+    </div>
+  </section>
+
+  <section class="light-section" style="padding-top: 100px;">
+    <div class="container">
+      <!-- Featured Post -->
+      <div class="reveal reveal-scale blog-featured-card" style="margin-top: -50px; position: relative; z-index: 10; background: var(--dark-accent); border: 1px solid var(--glass-border); border-radius: 40px; overflow: hidden; box-shadow: 0 40px 100px rgba(0,0,0,0.5); display: grid; grid-template-columns: 1.5fr 1fr;">
+         <div style="position: relative; overflow: hidden;">
+            <img src="./asset/blog-featured.webp" alt="Featured Banking Trends" style="width: 100%; height: 500px; object-fit: cover; transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);" class="hover-zoom">
+         </div>
+         <div style="padding: 60px; display: flex; flex-direction: column; justify-content: center; background: linear-gradient(135deg, rgba(6,9,26,0.9), rgba(6,30,60,0.8));">
+            <div style="display: inline-block; padding: 6px 16px; background: var(--primary); color: var(--dark); border-radius: 50px; font-weight: 800; font-size: 12px; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 25px; box-shadow: 0 0 20px rgba(181,255,54,0.3);">Special Report</div>
+            <h2 style="font-size: 36px; margin-bottom: 20px; line-height: 1.2; color: white;">The Future of Digital Banking: How Open Finance is democratizing access.</h2>
+            <p style="color: rgba(255,255,255,0.6); margin-bottom: 40px; font-size: 18px; line-height: 1.6;">Exploration of how APIs and data sharing are empowering consumers to take control of their financial destinies across the globe.</p>
+            <div style="display: flex; gap: 20px; align-items: center;">
+               <img src="./asset/author.webp" alt="Marcus Sterling" style="width: 60px; height: 60px; border-radius: 50%; object-fit: cover; border: 2px solid var(--primary);">
+               <div>
+                  <h4 style="margin: 0; font-size: 18px; color: white; font-weight: 800;">Marcus Sterling</h4>
+                  <p style="margin: 0; font-size: 14px; color: var(--primary); font-weight: 600;">Oct 15, 2026 â€¢ 8 min read</p>
+               </div>
+            </div>
+         </div>
+      </div>
+
+      <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 80px; padding: 100px 0;">
+        <!-- Blog Feed -->
+        <div class="reveal">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 50px;">
+             <h2 style="font-size: 32px; color: var(--text-dark);">Latest <span class="highlight">Articles</span></h2>
+          </div>
+          <div class="blog-grid stagger-items" style="padding: 0; grid-template-columns: 1fr 1fr; gap: 30px;">
+            <article class="blog-card hover-lift reveal" style="border: 1px solid #eee; background: white; border-radius: 24px; overflow: hidden;">
+              <img src="./asset/performance.webp" alt="Market Analysis" class="blog-img" style="width: 100%; height: 240px; object-fit: cover;">
+              <div class="blog-content" style="padding: 30px;">
+                <span class="blog-tag" style="background: rgba(181,255,54,0.1); color: var(--dark); padding: 4px 12px; border-radius: 12px; font-size: 12px; font-weight: 700; display: inline-block; margin-bottom: 15px;">Investment</span>
+                <h3 style="font-size: 20px; margin-bottom: 15px; line-height: 1.4;">Strategies for Diversifying Your Business Portfolio.</h3>
+                <p style="color: #666; font-size: 15px; margin-bottom: 20px; line-height: 1.6;">Explore how smart asset allocation can protect your enterprise from market volatility.</p>
+                <a href="404.html" style="font-weight: 800; color: var(--dark); display: flex; align-items: center; gap: 8px;">Read More <i class="fa-solid fa-arrow-right"></i></a>
+              </div>
+            </article>
+
+            <article class="blog-card hover-lift reveal" style="border: 1px solid #eee; background: white; border-radius: 24px; overflow: hidden;">
+              <img src="./asset/consulting.webp" alt="Audit" class="blog-img" style="width: 100%; height: 240px; object-fit: cover;">
+              <div class="blog-content" style="padding: 30px;">
+                <span class="blog-tag" style="background: rgba(181,255,54,0.1); color: var(--dark); padding: 4px 12px; border-radius: 12px; font-size: 12px; font-weight: 700; display: inline-block; margin-bottom: 15px;">Consulting</span>
+                <h3 style="font-size: 20px; margin-bottom: 15px; line-height: 1.4;">The Role of AI in Transforming Financial Audits.</h3>
+                <p style="color: #666; font-size: 15px; margin-bottom: 20px; line-height: 1.6;">How machine learning is enhancing accuracy and transparency in modern accounting.</p>
+                <a href="404.html" style="font-weight: 800; color: var(--dark); display: flex; align-items: center; gap: 8px;">Read More <i class="fa-solid fa-arrow-right"></i></a>
+              </div>
+            </article>
+
+            <article class="blog-card hover-lift reveal" style="border: 1px solid #eee; background: white; border-radius: 24px; overflow: hidden;">
+              <img src="./asset/success.webp" alt="Tax" class="blog-img" style="width: 100%; height: 240px; object-fit: cover;">
+              <div class="blog-content" style="padding: 30px;">
+                <span class="blog-tag" style="background: rgba(181,255,54,0.1); color: var(--dark); padding: 4px 12px; border-radius: 12px; font-size: 12px; font-weight: 700; display: inline-block; margin-bottom: 15px;">Taxation</span>
+                <h3 style="font-size: 20px; margin-bottom: 15px; line-height: 1.4;">Navigating International Tax Laws for Corps.</h3>
+                <p style="color: #666; font-size: 15px; margin-bottom: 20px; line-height: 1.6;">Expert insights into cross-border tax compliance and strategic planning.</p>
+                <a href="404.html" style="font-weight: 800; color: var(--dark); display: flex; align-items: center; gap: 8px;">Read More <i class="fa-solid fa-arrow-right"></i></a>
+              </div>
+            </article>
+
+            <article class="blog-card hover-lift reveal" style="border: 1px solid #eee; background: white; border-radius: 24px; overflow: hidden;">
+              <img src="./asset/culture.webp" alt="Payments" class="blog-img" style="width: 100%; height: 240px; object-fit: cover;">
+              <div class="blog-content" style="padding: 30px;">
+                <span class="blog-tag" style="background: rgba(181,255,54,0.1); color: var(--dark); padding: 4px 12px; border-radius: 12px; font-size: 12px; font-weight: 700; display: inline-block; margin-bottom: 15px;">Crypto</span>
+                <h3 style="font-size: 20px; margin-bottom: 15px; line-height: 1.4;">Stablecoins: Future of B2B international payments.</h3>
+                <p style="color: #666; font-size: 15px; margin-bottom: 20px; line-height: 1.6;">Why blockchain-based settlements are becoming the new standard for global trade.</p>
+                <a href="404.html" style="font-weight: 800; color: var(--dark); display: flex; align-items: center; gap: 8px;">Read More <i class="fa-solid fa-arrow-right"></i></a>
+              </div>
+            </article>
+          </div>
+          <div style="text-align: center; margin-top: 60px;">
+             <a href="404.html"><button class="btn-primary" style="background: var(--dark); color: white;">Load More Posts</button></a>
+          </div>
+        </div>
+
+        <!-- Sidebar -->
+        <aside class="reveal stagger-items">
+          <div style="background: white; padding: 40px; border-radius: 30px; border: 1px solid #eee; margin-bottom: 40px;" class="hover-lift reveal">
+             <h3 style="margin-bottom: 25px; font-size: 22px;">Search Blog</h3>
+             <div style="position: relative;">
+                <input type="text" placeholder="Type keywords..." style="width: 100%; padding: 18px 20px; border-radius: 12px; border: 1px solid #eee; outline: none; background: #f9f9f9;">
+                <button style="position: absolute; right: 15px; top: 18px; color: var(--dark);"><i class="fa-solid fa-magnifying-glass"></i></button>
+             </div>
+          </div>
+
+          <div style="background: white; padding: 40px; border-radius: 30px; border: 1px solid #eee; margin-bottom: 40px;" class="hover-lift reveal">
+             <h3 style="margin-bottom: 25px; font-size: 22px;">Categories</h3>
+             <ul style="display: flex; flex-direction: column; gap: 18px;">
+                <li style="display: flex; justify-content: space-between; font-weight: 600;"><a href="404.html" style="color: #666; transition: color 0.3s;" onmouseover="this.style.color='var(--primary)'" onmouseout="this.style.color='#666'">Investment</a> <span style="color: #bbb;">(12)</span></li>
+                <li style="display: flex; justify-content: space-between; font-weight: 600;"><a href="404.html" style="color: #666; transition: color 0.3s;" onmouseover="this.style.color='var(--primary)'" onmouseout="this.style.color='#666'">Corporate Tax</a> <span style="color: #bbb;">(08)</span></li>
+                <li style="display: flex; justify-content: space-between; font-weight: 600;"><a href="404.html" style="color: #666; transition: color 0.3s;" onmouseover="this.style.color='var(--primary)'" onmouseout="this.style.color='#666'">Modern Banking</a> <span style="color: #bbb;">(15)</span></li>
+                <li style="display: flex; justify-content: space-between; font-weight: 600;"><a href="404.html" style="color: #666; transition: color 0.3s;" onmouseover="this.style.color='var(--primary)'" onmouseout="this.style.color='#666'">Crypto Assets</a> <span style="color: #bbb;">(05)</span></li>
+                <li style="display: flex; justify-content: space-between; font-weight: 600;"><a href="404.html" style="color: #666; transition: color 0.3s;" onmouseover="this.style.color='var(--primary)'" onmouseout="this.style.color='#666'">Risk Management</a> <span style="color: #bbb;">(10)</span></li>
+             </ul>
+          </div>
+
+          <div style="background: var(--dark); color: white; padding: 50px 40px; border-radius: 40px; text-align: center; box-shadow: 0 30px 60px rgba(0,0,0,0.3);" class="reveal">
+             <div style="width: 80px; height: 80px; background: var(--primary); color: var(--dark); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 30px; font-size: 30px;">
+                <i class="fa-solid fa-envelope-open-text"></i>
+             </div>
+             <h3 style="margin-bottom: 15px; font-size: 26px; color: white;">Newsletter</h3>
+             <p style="color: #8b949e; margin-bottom: 30px; font-size: 16px;">Get the latest insights delivered weekly to your inbox.</p>
+             <form onsubmit="event.preventDefault(); window.location.href='404.html';">
+               <input type="email" placeholder="Your email" required style="width: 100%; padding: 18px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.1); margin-bottom: 20px; background: rgba(255,255,255,0.05); color: white; outline: none;">
+               <button type="submit" class="btn-primary hover-glow btn-magnetic" style="width: 100%; justify-content: center; border: none; cursor: pointer;">Subscribe Now</button>
+             </form>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid cyber-footer">
+        <div class="footer-logo-desc">
+          <div class="logo">
+            <a href="index.html"><img src="./asset/logo (5).webp" alt="Stackly"></a>
+          </div>
+          <p>Global leader in digital infrastructure protection and cyber resilience services. Trusted by 250+ Fortune 500 companies.</p>
+          <div class="social-links">
+            <a href="404.html"><i class="fa-brands fa-twitter"></i></a>
+            <a href="404.html"><i class="fa-brands fa-linkedin-in"></i></a>
+            <a href="404.html"><i class="fa-brands fa-github"></i></a>
+            <a href="404.html"><i class="fa-brands fa-instagram"></i></a>
+          </div>
+        </div>
+
+        <div class="footer-links">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="loan.html">Loans</a></li>
+
+          </ul>
+        </div>
+
+        <div class="footer-links">
+          <h4>Legal</h4>
+          <ul>
+            <li><a href="careers.html">Careers</a></li>
+            <li><a href="blog.html">Blog</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </div>
+
+        <div class="footer-newsletter">
+          <h4>Newsletter</h4>
+          <p>Get latest security news directly in your inbox.</p>
+          <form class="newsletter-form">
+            <input type="email" placeholder="Email Address" required>
+            <button type="submit" class="btn-join">Join</button>
+          </form>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 Stackly Technologies Inc. All rights reserved.</p>
+        <div class="footer-bottom-links">
+          <a href="404.html">Privacy Policy</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="main.js"></script>
+</body>
+</html>
+

@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Secure Log In | Stackly Defense</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;700;900&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        body {
+            margin: 0;
+            background: var(--dark);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+        }
+
+        .login-card {
+            background: var(--dark-accent);
+            width: 100%;
+            max-width: 440px;
+            padding: 50px 40px;
+            border-radius: 24px;
+            border: 1px solid var(--glass-border);
+            box-shadow: var(--shadow);
+            text-align: left;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .login-card::before {
+            content: '';
+            position: absolute;
+            top: -2px; left: -2px; right: -2px; bottom: -2px;
+            background: linear-gradient(135deg, rgba(160, 228, 148, 0.4), transparent 50%);
+            z-index: -1;
+            border-radius: 26px;
+        }
+
+        .logo-box {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .logo-box img {
+            height: 48px;
+            filter: drop-shadow(0 0 15px var(--primary-glow));
+        }
+
+        .login-title {
+            text-align: center;
+            font-family: var(--font-main);
+            font-size: 32px;
+            color: var(--text-light);
+            margin-bottom: 40px;
+            font-weight: 800;
+        }
+
+        .form-label {
+            display: block;
+            color: var(--text-light);
+            font-size: 15px;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+
+        /* Styled Select */
+        .select-container {
+            position: relative;
+            margin-bottom: 25px;
+        }
+
+        .styled-select {
+            width: 100%;
+            background: var(--dark-surface);
+            border: 1px solid var(--glass-border);
+            padding: 14px 20px;
+            border-radius: 12px;
+            color: var(--text-light);
+            font-size: 16px;
+            appearance: none;
+            outline: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .styled-select:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 15px var(--primary-glow);
+        }
+
+        .styled-select option {
+            background-color: var(--dark-accent);
+            color: var(--text-light);
+            padding: 15px;
+        }
+
+        .select-container::after {
+            content: '\f107';
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--primary);
+            font-size: 16px;
+            pointer-events: none;
+        }
+
+        /* Inputs */
+        .input-box {
+            width: 100%;
+            background: var(--dark-surface);
+            border: 1px solid var(--glass-border);
+            padding: 14px 20px;
+            border-radius: 12px;
+            color: #fff;
+            font-size: 15px;
+            margin-bottom: 25px;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        .input-box:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 15px var(--primary-glow);
+        }
+
+        .input-box::placeholder {
+            color: rgba(255, 255, 255, 0.3);
+        }
+
+        .form-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: var(--text-muted);
+            font-size: 14px;
+            margin-bottom: 40px;
+        }
+
+        .remember-me {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+        }
+        
+        .remember-me input {
+            accent-color: var(--primary);
+            width: 16px;
+            height: 16px;
+            cursor: pointer;
+        }
+
+        .forgot-pass {
+            color: var(--primary);
+            text-decoration: none;
+        }
+        
+        .forgot-pass:hover {
+            color: white;
+        }
+
+        /* Action Button */
+        .action-btn {
+            width: 100%;
+            background: var(--primary);
+            border: none;
+            color: var(--dark);
+            padding: 16px;
+            border-radius: 12px;
+            font-family: var(--font-main);
+            font-size: 18px;
+            font-weight: 800;
+            text-transform: uppercase;
+            cursor: pointer;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 20px var(--primary-glow);
+        }
+
+        .action-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px var(--primary-glow);
+            filter: brightness(1.1);
+        }
+
+        .bottom-nav {
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 15px;
+        }
+
+        .bottom-nav a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 700;
+        }
+        
+        .bottom-nav a:hover {
+            color: white;
+        }
+
+        @media (max-width: 480px) {
+            body { padding: 20px; height: auto; min-height: 100vh; }
+            .login-card { padding: 40px 25px; }
+            .login-title { font-size: 26px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="glow-bg"></div>
+
+    <div class="login-card reveal">
+        <div class="logo">
+            <a href="index.html"><img src="./asset/logo (5).webp" alt="Stackly"></a>
+        </div>
+        <h1 class="login-title">Secure Log In</h1>
+
+        <form id="login-form">
+            <label class="form-label">Log In As</label>
+            <div class="select-container">
+                <select class="styled-select">
+                    <option>Corporate Client</option>
+                    <option>Enterprise Partner</option>
+                    <option>Security Analyst</option>
+                </select>
+            </div>
+
+            <label class="form-label">Email</label>
+            <input type="email" class="input-box" placeholder="user@domain.com" required>
+
+            <label class="form-label">Password</label>
+            <input type="password" class="input-box" placeholder="********" required>
+
+            <div class="form-footer">
+                <label class="remember-me">
+                    <input type="checkbox"> Remember
+                </label>
+                <a href="404.html" class="forgot-pass">Forgot password?</a>
+            </div>
+
+            <button type="submit" class="action-btn">Log In</button>
+        </form>
+
+        <div class="bottom-nav">
+            New user? <a href="sign up.html">Create account</a>
+        </div>
+    </div>
+
+    <script src="main.js"></script>
+    <script>
+        document.getElementById('login-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const role = e.target.querySelector('.styled-select').value;
+            const btn = e.target.querySelector('.action-btn');
+            
+            btn.innerText = 'AUTHENTICATING...';
+            
+            setTimeout(() => {
+                btn.innerText = 'ACCESS GRANTED';
+                btn.style.borderColor = '#2ecc71';
+                btn.style.color = '#2ecc71';
+                
+                let target = 'dashboard.html';
+                if (role === 'Enterprise Partner') target = 'dashboard-1.html';
+                else if (role === 'Security Analyst') target = 'dashboard-2.html';
+                
+                setTimeout(() => window.location.href = target, 1000);
+            }, 1500);
+        });
+    </script>
+</body>
+</html>
+
